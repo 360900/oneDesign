@@ -30,10 +30,13 @@ MouseArea {
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton
     onClicked: root.expanded = !root.expanded
+    // 5% per wheel notch; a touchpad's many small deltas would each have counted as a notch
+    readonly property WheelSteps wheelSteps: WheelSteps {}
     onWheel: wheel => {
         if (!root.audio || !root.audio.available) return;
-        const step = wheel.angleDelta.y > 0 ? 5 : -5;
-        root.audio.setPercent(Math.max(0, Math.min(100, root.audio.percent + step)));
+        const steps = wheelSteps.take(wheel, { value: true });
+        if (!steps) return;
+        root.audio.setPercent(Math.max(0, Math.min(100, root.audio.percent + steps * 5)));
     }
 
     readonly property bool dark: Kirigami.Theme.textColor.hsvValue > 0.5
