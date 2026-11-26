@@ -344,6 +344,9 @@ PlasmoidItem {
             iface: "org.kde.KWin.Effect.WindowView1", member: "activate", arguments: [winIds.map(String)], signature: "(as)" });
     }
 
+    // Wheel and touchpad steps for the whole rail: the workspaces and the apps
+    readonly property WheelSteps railWheel: WheelSteps {}
+
     // Wheel over the apps, as in KDE: all tasks, the hovered app's windows, or the hovered app's volume
     function wheelTasks(anchor, steps) {
         const mode = Plasmoid.configuration.wheelEnabled;
@@ -892,18 +895,11 @@ PlasmoidItem {
             // wheel anywhere on the rail cycles desktops; the app column keeps its own wheel action when one is set
             anchors.fill: parent
             acceptedButtons: Qt.NoButton
-            // a mouse notch is 120; a touchpad sends its scroll in many smaller deltas
-            property real wheelAcc: 0
             onWheel: wheel => {
-                // down goes to the next one; horizontal runs the other way round
-                const a = wheel.angleDelta;
-                const delta = Math.abs(a.x) > Math.abs(a.y) ? -a.x : a.y;
-                if (!delta) return;
-                if (wheelAcc * delta < 0) wheelAcc = 0; // a turn the other way starts over
-                wheelAcc += delta;
-                const steps = Math.trunc(wheelAcc / 120);
+                // one desktop per notch, or per touchpad swipe. Down goes to the next one, the way a list
+                // scrolls and KWin slides; horizontal runs the other way round
+                const steps = root.railWheel.take(wheel, { sideways: true });
                 if (!steps) return;
-                wheelAcc -= steps * 120;
                 const n = vdi.numberOfDesktops;
                 const i = root.currentIndex() - steps;
                 root.switchTo(((i % n) + n) % n + 1);
@@ -1133,13 +1129,10 @@ PlasmoidItem {
                 WheelHandler {
                     acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                     enabled: Plasmoid.configuration.wheelEnabled !== 0
-                    property real acc: 0
                     onWheel: event => {
-                        acc += event.angleDelta.y;
-                        const steps = Math.trunc(acc / 120);
-                        if (!steps) return;
-                        acc -= steps * 120;
-                        root.wheelTasks(appCol.itemAt(event.x, event.y + appCol.contentY), steps);
+                        // a touchpad swipe moves one window along, or keeps turning the volume
+                        const steps = root.railWheel.take(event, { value: Plasmoid.configuration.wheelEnabled === 3 });
+                        if (steps) root.wheelTasks(appCol.itemAt(event.x, event.y + appCol.contentY), steps);
                     }
                 }
                 // apps dropped on the column are pinned

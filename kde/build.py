@@ -92,8 +92,9 @@ def build(out, accent="wallpaper", wall="wave", shell="rail"):
         for f in sorted((HERE / src).rglob("*")):
             if f.is_file():
                 write(out, f"share/plasma/plasmoids/{ident}/{f.relative_to(HERE / src)}", f.read_text())
-    for ident in ("org.onedesign.rail", "org.onedesign.drawer"):
-        for name in ("ConfigPinned.qml", "TaskMenu.qml"):
+    for ident, names in (("org.onedesign.rail", ("ConfigPinned.qml", "TaskMenu.qml", "WheelSteps.qml")),
+                         ("org.onedesign.drawer", ("ConfigPinned.qml", "TaskMenu.qml"))):
+        for name in names:
             write(out, f"share/plasma/plasmoids/{ident}/contents/ui/{name}", (HERE / "shared" / name).read_text())
     drag = HERE / "workspacedrag"
     for f in sorted(drag.rglob("*")):
