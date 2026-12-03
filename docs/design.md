@@ -18,7 +18,9 @@ control fully (shell theme, KWin blur, SDDM).
 
 - **Color.** OKLCH everywhere. One accent hue + chroma (9 presets, or taken from
   the wallpaper) drives accent, accent containers, neutral tint and syntax colors.
-  Neutrals are stored as lightness only; chroma is `neutralChroma` at the accent hue.
+  Neutrals are stored as lightness only; chroma is `neutralChroma` (0.02) at the
+  accent hue. Content surfaces and floats use `surfaceChroma` so they stay near
+  white in light mode; text uses `textChroma`.
 - **Type.** Inter, Geist Mono. 12/16 caption, 14/20 body, 15/20 heading, 18/24,
   22/28, 28/34 titles, 56/60 display. Titles weight 750, tracking -0.005.
 - **Spacing.** 4 px grid. Controls 36, rows 52, horizontal padding 14, headerbar 50.

@@ -120,13 +120,13 @@ def resolve(mode="light", accent="blue", wall="wave", tokens=None):
         hue, chroma = t["accents"][accent]["hue"], t["accents"][accent]["chroma"]
     dark = mode == "dark"
     n = t["color"]["neutral"][mode]
-    nc = t["color"]["neutralChroma"]
+    nc, tc = t["color"]["neutralChroma"], t["color"]["textChroma"]
     ink = WHITE if dark else BLACK
     c = {}
     for role in ("desktop", "canvas", "sidebar", "surface", "surfaceAlt", "float", "headerbar"):
-        c[role] = Color.oklch(n[role], nc, hue)
+        c[role] = Color.oklch(n[role], t["color"]["surfaceChroma"][mode] if role in ("surface", "float") else nc, hue)
     for role in ("text", "text2", "text3"):
-        c[role] = Color.oklch(n[role], nc * 2, hue)
+        c[role] = Color.oklch(n[role], tc, hue)
     c["stroke"] = ink.with_alpha(n["stroke"])
     c["strokeStrong"] = ink.with_alpha(n["strokeStrong"])
     c["hover"] = ink.with_alpha(0.07 if dark else 0.05)

@@ -36,7 +36,9 @@
   "shape": { "window": 18, "container": 14, "control": 10, "small": 6 },
   "density": { "control": 36, "row": 52, "padX": 14, "gap": 8, "headerbar": 50 },
   "color": {
-    "neutralChroma": 0.006,
+    "neutralChroma": 0.02,
+    "textChroma": 0.024,
+    "surfaceChroma": { "light": 0.006, "dark": 0.02 },
     "neutral": {
       "light": { "desktop": 0.92, "canvas": 0.975, "sidebar": 0.95, "surface": 1.0, "surfaceAlt": 0.965, "float": 0.99, "headerbar": 0.975, "text": 0.2, "text2": 0.45, "text3": 0.62, "stroke": 0.1, "strokeStrong": 0.2 },
       "dark": { "desktop": 0.16, "canvas": 0.215, "sidebar": 0.245, "surface": 0.25, "surfaceAlt": 0.285, "float": 0.28, "headerbar": 0.215, "text": 0.96, "text2": 0.76, "text3": 0.6, "stroke": 0.1, "strokeStrong": 0.2 }

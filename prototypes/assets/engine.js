@@ -26,11 +26,11 @@
     const nc = t.color.neutralChroma;
     const v = {};
     for (const role of ["desktop", "canvas", "sidebar", "surface", "surfaceAlt", "float", "headerbar"]) {
-      v[`--c-${role.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())}`] = ok(n[role], nc, hue);
+      v[`--c-${role.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())}`] = ok(n[role], role === "surface" || role === "float" ? t.color.surfaceChroma[mode] : nc, hue);
     }
-    v["--c-text"] = ok(n.text, nc * 2, hue);
-    v["--c-text2"] = ok(n.text2, nc * 2, hue);
-    v["--c-text3"] = ok(n.text3, nc * 2, hue);
+    v["--c-text"] = ok(n.text, t.color.textChroma, hue);
+    v["--c-text2"] = ok(n.text2, t.color.textChroma, hue);
+    v["--c-text3"] = ok(n.text3, t.color.textChroma, hue);
     const ink = dark ? "255 255 255" : "0 0 0";
     v["--c-stroke"] = `rgb(${ink} / ${n.stroke})`;
     v["--c-stroke-strong"] = `rgb(${ink} / ${n.strokeStrong})`;

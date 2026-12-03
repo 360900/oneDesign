@@ -25,10 +25,11 @@ def color_sets(th):
     c = th.c
     canvas = c["canvas"]
     button_bg = c["fill"].over(canvas)
-    comp_bg = Color.oklch(0.24, 0.006, th.hue)
-    comp = _set(th, comp_bg, Color.oklch(0.2, 0.006, th.hue), Color.oklch(0.96, 0.012, th.hue))
+    nc, tc = th.tokens["color"]["neutralChroma"], th.tokens["color"]["textChroma"]
+    comp_bg = Color.oklch(0.24, nc, th.hue)
+    comp = _set(th, comp_bg, Color.oklch(0.2, nc, th.hue), Color.oklch(0.96, tc, th.hue))
     comp.update(
-        ForegroundInactive=Color.oklch(0.72, 0.012, th.hue),
+        ForegroundInactive=Color.oklch(0.72, tc, th.hue),
         ForegroundActive=Color.oklch(0.78, th.chroma, th.hue),
         ForegroundLink=Color.oklch(0.78, th.chroma, th.hue),
         DecorationFocus=Color.oklch(0.74, th.chroma, th.hue),
