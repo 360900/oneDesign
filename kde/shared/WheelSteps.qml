@@ -28,8 +28,10 @@ QtObject {
     //   value:    a swipe keeps stepping as it goes instead of stepping once
     function take(e, opts) {
         const o = opts || {};
-        // Wayland marks a touchpad's scroll with phases; X11 may only tell the device
-        const swipe = e.phase !== Qt.NoScrollPhase || (!!e.device && e.device.type === PointerDevice.TouchPad);
+        // Wayland marks a touchpad's scroll with phases, but names every wheel's device a touchpad;
+        // X11 has no phases but names the real device
+        const swipe = e.phase !== Qt.NoScrollPhase
+            || (Qt.platform.pluginName === "xcb" && !!e.device && e.device.type === PointerDevice.TouchPad);
         const now = Date.now();
         // a swipe ends when the fingers lift; where that goes unreported, a pause ends it
         if (e.phase === Qt.ScrollBegin || e.phase === Qt.ScrollEnd || swipe !== swiping || (swipe && now - last > 200))
