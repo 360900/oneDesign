@@ -37,7 +37,6 @@ var trayBox = desktopById(tray.readConfig("SystrayContainmentId")) || tray;
     trayBox.currentConfigGroup = ["General"];
     trayBox.writeConfig("knownItems", [%TRAY_KNOWN%]);
     trayBox.writeConfig("extraItems", [%TRAY_KEEP%]);
-    trayBox.writeConfig("showAllItems", true);
 }
 bar.addWidget("org.onedesign.quicksettings");
 
@@ -95,11 +94,6 @@ var trayBox = desktopById(tray.readConfig("SystrayContainmentId")) || tray;
     trayBox.writeConfig("knownItems", [%TRAY_KNOWN%]);
     // The stock notifications applet draws the toasts, so it stays loaded in the tray, out of sight
     trayBox.writeConfig("extraItems", [%TRAY_KEEP%, "org.kde.plasma.notifications"]);
-    // Everything lives behind the tray's chevron. `one-theme apply` fills in the status notifier items
-    // that are running (their ids are not known ahead of time); the next line is replaced then.
-    var trayHiddenExtra = [];
-    trayBox.writeConfig("hiddenItems", ["org.kde.plasma.notifications", "org.kde.plasma.clipboard"].concat(trayHiddenExtra));
-    trayBox.writeConfig("showAllItems", false);
     // Fixed icons with more air between them (the default packs them tightly in two columns)
     trayBox.writeConfig("iconSpacing", 4);
     trayBox.writeConfig("scaleIconsToFit", false);

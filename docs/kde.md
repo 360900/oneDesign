@@ -60,8 +60,6 @@ tools/kde_preview.sh dark /tmp/one.png "dolphin"
 
 The rail and the drawer have settings (right-click, Configure): layout and order, task filters, grouping, sorting, middle-click and wheel actions, pinned apps. Super opens the drawer.
 
-On the rail the tray's contents sit behind its chevron. `apply --layout` hides the status notifier items that are running at that moment (their ids are read from the session bus). Apps started later show in the rail until you hide them once in the tray's settings.
-
 ## Quick settings
 
 `--layout` puts the Quick Settings widget at the right of the top bar: volume and brightness

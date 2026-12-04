@@ -10,7 +10,6 @@
 """
 import argparse
 import json
-import re
 import os
 import shutil
 import subprocess
@@ -175,39 +174,6 @@ def apply_gtk():
         p.write_text((old + "\n" if old else "") + css)
 
 
-def detect_tray_ids():
-    """Ids of the status notifier (tray) items running right now, so the rail can keep them behind
-    the tray chevron. Empty when there is no session bus or no watcher."""
-    if not QDBUS:
-        return []
-    r = subprocess.run([QDBUS, "org.kde.StatusNotifierWatcher", "/StatusNotifierWatcher",
-                        "org.kde.StatusNotifierWatcher.RegisteredStatusNotifierItems"],
-                       capture_output=True, text=True)
-    ids = []
-    for entry in r.stdout.split():
-        service, _, path = entry.partition("/")
-        if not service:
-            continue
-        q = subprocess.run([QDBUS, service, "/" + path if path else "/StatusNotifierItem", "org.kde.StatusNotifierItem.Id"],
-                           capture_output=True, text=True)
-        ident = q.stdout.strip()
-        if q.returncode == 0 and ident and ident not in ids:
-            ids.append(ident)
-    return ids
-
-
-def hide_running_tray_items(m):
-    """Put the running tray items into the installed rail layouts' hidden list."""
-    ids = detect_tray_ids()
-    line = "var trayHiddenExtra = " + json.dumps(ids) + ";"
-    for lf in m["lookandfeel"].values():
-        for js in (DATA / "plasma/look-and-feel" / lf / "contents/layouts").glob("*-layout.js"):
-            if "var trayHiddenExtra" in js.read_text():
-                js.write_text(re.sub(r"var trayHiddenExtra = \[.*?\];", lambda _: line, js.read_text()))
-    if ids:
-        print("tray items kept behind the chevron:", ", ".join(ids))
-
-
 def reset_layout_live(lf):
     """Rebuild the panels in the running shell from the installed layout script.
     plasma-apply-lookandfeel does nothing when the same theme is already active, so do it directly."""
@@ -254,8 +220,6 @@ def cmd_apply(a):
         current = kread("kdeglobals", "KDE", "LookAndFeelPackage")
         a.mode = "dark" if current == m["lookandfeel"]["dark"] else "light"
     backup()
-    if a.layout:
-        hide_running_tray_items(m)
     dark = a.mode == "dark"
     lf = m["lookandfeel"]["dark" if dark else "light"]
     scheme = "OneDark" if dark else "OneLight"
