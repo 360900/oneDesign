@@ -86,7 +86,7 @@ Item {
     property int holds: 0              // entries that keep the box open: hovered, previewed or in a menu
     readonly property bool wantExpand: (canExpand || receiving) && !r.editMode
         && (receiving || (r.dragSpec !== null && r.dragSpec.kind === "window" && holdsDragged)
-            || (r.dragSpec === null && ((!r.menuOpen && (hover.hovered || boxHover.hovered)) || holds > 0)))
+            || (r.dragSpec === null && ((!r.menuOpen && (hover.hovered || boxHover.hovered || tileTip.hovered)) || holds > 0)))
     property bool expanded: false
     property bool growUp: false
     property int focusedRow: -1        // where the focused window's entry is, set by the entries
@@ -450,8 +450,9 @@ Item {
         active: !task.r.dragSpec && !task.r.menuOpen
                 && (task.canExpand ? task.expanded : (Plasmoid.configuration.showToolTips || task.isLauncher || !task.isGroup))
         location: Plasmoid.location
-        interactive: Plasmoid.configuration.showToolTips && !task.isLauncher
+        interactive: task.canExpand || (Plasmoid.configuration.showToolTips && !task.isLauncher)
         mainItem: TaskToolTip {
+            id: tileTip
             r: task.r
             task: task
             child: task.canExpand ? task.previewRow : -1
