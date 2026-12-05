@@ -82,7 +82,7 @@
 .syn-n { color: oklch(var(--syn-l) .14 55); }
 :root { --syn-l: .52; }
 :root[data-mode=dark] { --syn-l: .78; }
-.term-body { background: oklch(.17 .01 var(--accent-h, 250)); color: oklch(.9 0 0); font-family: var(--font-mono); font-size: 13px; line-height: 21px; padding: 12px 16px; }
+.term-body { background: oklch(.17 .01 var(--accent-h, 250)); color: oklch(.9 0 0); font-family: var(--font-mono); font-size: 13px; line-height: 21px; white-space: pre; padding: 12px 16px; }
 .term-win { --c-text: oklch(.93 0 0); --c-text2: oklch(.76 0 0); --c-text3: oklch(.62 0 0); --ink: 255 255 255; --c-stroke: rgb(255 255 255 / .1); background: oklch(.17 .01 var(--accent-h, 250)); color: var(--c-text); }
 .term-win .headerbar { background: oklch(.22 .01 250) !important; color: var(--c-text); }
 .t-g { color: oklch(.8 .15 145); } .t-b { color: oklch(.78 .12 240); } .t-y { color: oklch(.85 .14 85); } .t-d { color: oklch(.62 0 0); }
