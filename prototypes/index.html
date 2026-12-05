@@ -76,7 +76,7 @@ function sidebar() {
     <p>${T.tagline}</p>
     <ul>${T.principles.map((p) => `<li>${p}</li>`).join("")}</ul>
     <div class="facts">
-      <span>Font</span><span>${T.font.ui}, ${T.font.mono}</span>
+      <span>Font</span><span>${T.font.ui}, ${T.font.mono}, ${T.font.term}</span>
       <span>Icons</span><span>${T.icons}</span>
       <span>Radii</span><span>${["window", "container", "control", "small"].map((k) => T.shape[k]).join(" / ")} px</span>
       <span>Control</span><span>${T.density.control} px, rows ${T.density.row} px</span>

@@ -100,6 +100,7 @@
     const fonts = { Inter: "'InterV', 'Inter'", "Geist Mono": "'GeistMonoV'" };
     v["--font-ui"] = `${fonts[t.font.ui]}, system-ui, sans-serif`;
     v["--font-mono"] = `${fonts[t.font.mono]}, monospace`;
+    v["--font-term"] = `'${t.font.term}', ${v["--font-mono"]}`;
     v["--font-features"] = t.font.features;
     v["--tracking"] = t.type.tracking + "em";
     v["--title-weight"] = t.type.titleWeight;

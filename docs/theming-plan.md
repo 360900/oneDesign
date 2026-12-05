@@ -22,7 +22,7 @@ this is the plan the prototypes were designed against.
 | DM | GDM | gnome-shell gresource patch for the greeter | Needs root. |
 | DM | SDDM | QML theme generated from tokens | Full freedom, glass possible. |
 | Base | Icons | Adwaita (`adwaita-icon-theme`) via icon theme inheritance | |
-| Base | Fonts | Inter, Geist Mono; fontconfig defaults | |
+| Base | Fonts | Inter, Geist Mono, Adwaita Mono (terminals); fontconfig defaults | |
 | Base | Cursors | Adwaita / Bibata | |
 
 ## Pipeline

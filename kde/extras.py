@@ -11,6 +11,8 @@ FONT_SRC = {
     "InterVariable.ttf": ROOT / "reference" / "fonts" / "inter" / "InterVariable.ttf",
     "InterVariable-Italic.ttf": ROOT / "reference" / "fonts" / "inter" / "InterVariable-Italic.ttf",
     "GeistMono[wght].ttf": ROOT / "reference" / "fonts" / "geist" / "GeistMono[wght].ttf",
+    **{n: ROOT / "reference" / "fonts" / "adwaita" / n
+       for n in (f"AdwaitaMono-{s}.ttf" for s in ("Regular", "Bold", "Italic", "BoldItalic"))},
 }
 
 
@@ -74,7 +76,7 @@ def konsole(th, name):
 def konsole_profile(scheme):
     return f"""[Appearance]
 ColorScheme={scheme}
-Font=Geist Mono,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+Font=Adwaita Mono,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 LineSpacing=2
 
 [General]

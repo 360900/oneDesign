@@ -1,6 +1,7 @@
 /* oneDesign component layer. Everything here is driven by tokens via engine.js. */
 @font-face { font-family: "InterV"; src: url(fonts/InterVariable.woff2) format("woff2"); font-weight: 100 900; }
 @font-face { font-family: "GeistMonoV"; src: url(fonts/GeistMono-Variable.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Adwaita Mono"; src: url(fonts/AdwaitaMono-Regular.woff2) format("woff2"); }
 
 /* ---------- base ---------- */
 * { box-sizing: border-box; }

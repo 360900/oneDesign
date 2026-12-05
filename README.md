@@ -64,7 +64,7 @@ Static renders of every scene and mode are in `renders/`.
 
 ## Credits
 
-Inter (OFL), Geist Mono (OFL), Adwaita icons (CC-BY-SA / LGPL),
+Inter (OFL), Geist Mono (OFL), Adwaita Mono (OFL), Adwaita icons (CC-BY-SA / LGPL),
 Fluent UI System Icons (MIT), Material Symbols (Apache 2.0),
 Text editor and image viewer app icons from Papirus (GPL-3.0).
 Wave wallpaper from CachyOS (GPL-1.0-only).
